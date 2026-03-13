@@ -51,3 +51,25 @@ def get_order_number_locator(number):
     format_number = f'.//p[text()="{number}"]'
     locator = (By.XPATH, format_number)
     return locator
+
+
+def parse_counter_value(raw_value):
+    digits = ''.join(char for char in str(raw_value) if char.isdigit())
+    if not digits:
+        return None
+    return int(digits)
+
+
+def digits_only(value):
+    return ''.join(char for char in str(value) if char.isdigit())
+
+
+def order_numbers_match(expected_number, actual_number):
+    expected_digits = digits_only(expected_number)
+    actual_digits = digits_only(actual_number)
+    if not expected_digits or not actual_digits:
+        return False
+    return (
+        actual_digits == expected_digits
+        or actual_digits.lstrip('0') == expected_digits.lstrip('0')
+    )

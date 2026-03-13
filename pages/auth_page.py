@@ -1,6 +1,4 @@
 import allure
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
 from pages.base_page import BasePage
 from data import *
 from locators import *
@@ -10,7 +8,7 @@ class AuthPage(BasePage):
 
     @allure.step("Открыть страницу авторизации")
     def open_page(self):
-        self.driver.get(Urls.AUTH_PAGE)
+        self.open_url(Urls.AUTH_PAGE)
 
     @allure.step('Клик по "Восстановить пароль"')
     def go_to_restore(self):
@@ -42,8 +40,8 @@ class AuthPage(BasePage):
         self.fill(Locators.EMAIL, email)
         self.fill(Locators.PASS, password)
         self.click(Locators.LOGIN_BTN)
-        WebDriverWait(self.driver, 30).until(EC.url_changes(Urls.AUTH_PAGE))
-        WebDriverWait(self.driver, 30).until(lambda driver: '/login' not in driver.current_url)
+        self.wait_url_changes(Urls.AUTH_PAGE)
+        self.wait_url_not_contains('/login')
 
     @allure.step('Проверить видимость поля пароля')
     def is_pass_visible(self):
@@ -64,4 +62,6 @@ class AuthPage(BasePage):
 
     @allure.step('Получить номер последнего заказа из истории')
     def get_last_order(self):
-        return self.get_text(Locators.LAST_ORDER_NUM)
+        self.wait_element(Locators.ORDER_HISTORY_NUMS)
+        elements = self.find_elements(Locators.ORDER_HISTORY_NUMS)
+        return elements[-1].text

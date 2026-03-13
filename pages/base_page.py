@@ -119,3 +119,33 @@ evt.initMouseEvent("dragenter", true, true, window, 0, 0, 0, 0, 0, false, false,
     @allure.step('Ожидать появления текста')
     def wait_text(self, locator, text):
         WebDriverWait(self.driver, 50).until(self.wait_text_change(locator, text))
+
+    def open_url(self, url):
+        self.driver.get(url)
+
+    def find_element(self, locator):
+        return self.driver.find_element(*locator)
+
+    def find_elements(self, locator):
+        return self.driver.find_elements(*locator)
+
+    def wait_for_condition(self, condition, timeout=30, poll_frequency=0.5):
+        def wrapped(driver):
+            return condition()
+        return WebDriverWait(self.driver, timeout, poll_frequency=poll_frequency).until(wrapped)
+
+    def wait_for_any_locator(self, locators, timeout=30, poll_frequency=0.5):
+        def condition():
+            for locator in locators:
+                if self.find_elements(locator):
+                    return True
+            return False
+        return self.wait_for_condition(condition, timeout=timeout, poll_frequency=poll_frequency)
+
+    def wait_url_changes(self, url, timeout=30):
+        WebDriverWait(self.driver, timeout).until(EC.url_changes(url))
+
+    def wait_url_not_contains(self, text, timeout=30):
+        WebDriverWait(self.driver, timeout).until(
+            lambda driver: text not in driver.current_url
+        )

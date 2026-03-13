@@ -17,7 +17,7 @@ class Locators:
     PROFILE_LINK = (By.XPATH, './/a[@href="/account/profile"]')
     ORDERS_LINK = (By.XPATH, './/a[@href="/account/order-history"]')
     LOGOUT_BTN = (By.XPATH, './/button[text()="Выход"]')
-    LAST_ORDER_NUM = (By.XPATH, './/ul[@class="OrderHistory_profileList__374GU OrderHistory_list__KcLDB"]/li[last()]/a/div/p[@class="text text_type_digits-default"]')
+    ORDER_HISTORY_NUMS = (By.XPATH, './/ul[contains(@class, "OrderHistory_list__")]//p[contains(@class, "text_type_digits-default")]')
 
     ACCOUNT_BTN = (By.XPATH, './/a[@href="/account"]')
     CONSTRUCTOR_TAB = (By.XPATH, './/p[text()="Конструктор"]')
@@ -37,6 +37,6 @@ class Locators:
     FEED_TITLE = (By.XPATH, './/h1[@class="text text_type_main-large mt-10 mb-5"]')
     ORDER_CARD = (By.XPATH, './/li[@class="OrderHistory_listItem__2x95r mb-6"]')
     ORDER_MODAL = (By.XPATH, './/div[@class="Modal_orderBox__1xWdi Modal_modal__contentBox__sCy8X p-10"]')
-    TOTAL_ORDERS = (By.XPATH, '(.//div[contains(@class, "OrderFeed_ordersData")]//p[contains(@class, "text_type_digits-large")])[1]')
-    TODAY_ORDERS = (By.XPATH, '(.//div[contains(@class, "OrderFeed_ordersData")]//p[contains(@class, "text_type_digits-large")])[2]')
+    TOTAL_ORDERS = (By.XPATH, '//p[text()="Выполнено за все время:"]/following-sibling::p')
+    TODAY_ORDERS = (By.XPATH, '//p[text()="Выполнено за сегодня:"]/following-sibling::p')
     IN_PROGRESS = (By.XPATH, './/ul[contains(@class, "OrderFeed_orderList__") and not(contains(@class, "OrderFeed_orderListReady"))]/li[contains(@class, "text_type_digits-default")]')

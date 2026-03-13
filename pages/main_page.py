@@ -69,14 +69,24 @@ class MainPage(BasePage):
                 if element.text.strip()
             ]
 
-        self.wait_for_condition(
-            lambda: any(
+        def normalize(number):
+            return number.lstrip('0') or '0'
+
+        matched_numbers = []
+
+        def condition():
+            numbers = current_numbers()
+            matched_numbers[:] = numbers
+            return any(
                 order_numbers_match(expected_number, current_number)
-                for current_number in current_numbers()
-            ),
+                for current_number in numbers
+            )
+
+        self.wait_for_condition(
+            condition,
             timeout=timeout
         )
-        return current_numbers()
+        return [normalize(number) for number in matched_numbers]
 
     @allure.step('Проверить наличие номера заказа в списке')
     def has_order_number(self, order_number, order_numbers):
